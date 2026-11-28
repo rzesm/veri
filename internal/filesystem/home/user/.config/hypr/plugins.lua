@@ -1,7 +1,7 @@
 -- PLUGINS
 
 -- Hyprexpo
-if hl.plugin.hyprexpo ~= nil then
+if hl.plugin.hyprexpo then
     hl.bind("SUPER + Tab", function()
         hl.plugin.hyprexpo.expo("toggle")
     end)

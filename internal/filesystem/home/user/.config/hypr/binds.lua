@@ -13,7 +13,7 @@ end
 
 -- General
 
-hl.bind("SUPER + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_ui.sh"))
+hl.bind("SUPER + U", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_ui.sh"))
 
 hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot_screen.sh"))
 hl.bind("SUPER + S", hl.dsp.exec_cmd("~/.config/hypr/scripts/screenshot_region.sh"))
@@ -50,7 +50,8 @@ hl.bind("SUPER + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/open_resources.sh")
 
 hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 hl.bind("SUPER + SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
-hl.bind("SUPER + X", hl.dsp.window.float({ action = "toggle" }))
+hl.bind("SUPER + X", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_float.sh"))
+hl.bind("SUPER + W", hl.dsp.exec_cmd("~/.config/hypr/scripts/toggle_pin.sh"))
 
 hl.bind("SUPER + Left", hl.dsp.focus({ direction = "left" }))
 hl.bind("SUPER + Right", hl.dsp.focus({ direction = "right" }))

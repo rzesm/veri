@@ -60,9 +60,9 @@
 
 "hyprland/workspaces": {
     "all-outputs": false,
+    "tooltip": false,
     "on-scroll-up": "flock -n /tmp/waybar_workspace.lock sh -c '~/.config/hypr/scripts/bin/switch_workspace left && sleep 0.1'",
     "on-scroll-down": "flock -n /tmp/waybar_workspace.lock sh -c '~/.config/hypr/scripts/bin/switch_workspace right && sleep 0.1'",
-    "on-click-release": "hyprctl eval 'hl.plugin.hyprexpo.expo(\"toggle\")'"
 },
 
 "group/center-icons": {

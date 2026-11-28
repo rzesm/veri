@@ -30,6 +30,8 @@ OPTION_COPY="  Copy image"
 OPTION_OCR="  Copy text"
 OPTION_SEARCH="  Search with Google"
 
+pkill -x rofi
+
 # Launch Rofi and get the option
 CHOICE=$(echo -en "$OPTION_OPEN\n$OPTION_EDIT\n$OPTION_SAVE\n$OPTION_COPY\n$OPTION_OCR\n$OPTION_SEARCH" | rofi -dmenu -i -theme-str "
 	window {
