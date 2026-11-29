@@ -4,25 +4,25 @@ def ensure_sudo():
     # check access
     if sh("sudo -v").returncode == 0: return True
     
-    print("runtime.py: sudo failed, setting up sudo; you will need to enter root password a few times")
+    print("Setting up sudo. You will need to enter root password several times.")
     
     # install sudo
     if sh("su -c 'pacman -S --needed sudo'").returncode != 0:
-        print("runtime.py: error: failed to install sudo")
+        print("Error: Failed to install sudo.")
         exit()
 
     # add user to wheel
     username = sh(f"whoami", capture=True).stdout.strip()
     if sh(f"su -c 'usermod -aG wheel {username}'").returncode != 0:
-        print("runtime.py: error: failed to add user to wheel")
+        print("Error: Failed to add your user to wheel.")
         exit()
 
     # add wheel to sudoers
     if (sh(f"su -c \"echo '%wheel ALL=(ALL:ALL) ALL' | tee /etc/sudoers.d/10-wheel\"",).returncode != 0):
-        print("runtime.py: error: failed to write to /etc/sudoers.d/10-wheel")
+        print("Error: Failed to write to /etc/sudoers.d/10-wheel.")
         exit()
     
-    print("runtime.py: finished setting up sudo, please relogin and run the script again")
+    print("Finished setting up sudo, please relogin and run the script again.")
     exit()
 
 def ensure_packages(packages: list[str]):
@@ -32,7 +32,7 @@ def ensure_packages(packages: list[str]):
             needed_packages.append(needed_packages)
     sync = sh(f"sudo pacman -S --needed {" ".join(packages)}")
     if sync.returncode != 0:
-        print(f"runtime.py: error: failed to install runtime dependencies")
+        print(f"Error: Failed to install runtime dependencies.")
         return False
 
     return True
@@ -49,10 +49,10 @@ def ensure_repository(repository: str):
 
     # verify
     if sh(f"pacman-conf --repo-list | grep -q {repository}").returncode != 0:
-        print(f"runtime.py: error: failed to enable {repository}, try editing /etc/pacman.conf manually")
+        print(f"Error: Failed to enable {repository}, try editing /etc/pacman.conf manually.")
         return False
 
-    print(f"runtime.py: enabled the {repository} repository in /etc/pacman.conf")
+    print(f"Enabled the {repository} repository in /etc/pacman.conf.")
     return True
 
 def ensure_yay():
@@ -65,24 +65,24 @@ def ensure_yay():
     
     # clone yay
     if sh(f"git clone https://aur.archlinux.org/yay.git {build_dir}").returncode != 0:
-        print("runtime.py: error: failed to clone yay repository")
+        print("Error: Failed to clone yay repository.")
         return False
 
     # build and install
     if sh(f"cd {build_dir} && GOFLAGS='-buildvcs=false' makepkg -si --noconfirm").returncode != 0:
-        print("runtime.py: error: failed to build and install yay")
+        print("Error: Failed to build and install yay.")
         return False
 
     # verify
     if sh("command -v yay").returncode != 0:
-        print("runtime.py: error: failed to install yay")
+        print("Error: Failed to install yay.")
         return False
 
-    print("runtime.py: installed yay")
+    print("Installed yay.")
     return True
 
 def ensure_runtime():
-    print("runtime.py: verifying installer runtime")
+    print("Verifying installer runtime...")
 
     return \
         ensure_sudo() and \

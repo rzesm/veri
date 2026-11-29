@@ -156,7 +156,7 @@ def classify_gpu(vendor_id: int, device_id: int) -> str:
     else: return "intel" # Should be harmless 
     
 def find_gpu() -> str:
-    root = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("/")
+    root = Path("/")
     candidates = gpu_candidates(root)
     
     if not candidates: return ""

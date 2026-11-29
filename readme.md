@@ -13,7 +13,7 @@ Veri is a minimal but polished and visually pleasing setup on top of Arch Linux 
 - Extensive navigation and intuitive workspace management
 - Unified search (applications, shell, web search, and calculator), powered by Rofi
 - Shell setup powered by Zsh
-- Multiple touchpad gestures, including volume and screen brightness control
+- Touchpad gestures, including volume and screen brightness control
 - Desktop level zoom
 - Screenshot tool with text recognition and Google Lens
 - Desktop recording tool

@@ -15,10 +15,10 @@ class Config:
     
 def parse_config():
     config_path = os.path.expanduser("~/.config/veri/installer.conf")
-    print(f"config.py: loading config from {config_path}")
+    print(f"Loading config from {config_path}.")
 
     if not os.path.exists(config_path):
-        print("config.py: error: config file does not exist.")
+        print("Error: config file does not exist.")
         return None
 
     try:
@@ -49,7 +49,7 @@ def parse_config():
             
         return config
     except Exception as e:
-        print(f"config.py: error: failed to parse config, the installer will exit: {e}")
+        print(f"Error: failed to parse config, the installer will exit: {e}")
         return None
         
 def generate_empty_config():
@@ -60,16 +60,14 @@ def generate_empty_config():
         # Uncomment a flag to enable it.
         # nozsh
         # nosyu
-        # nodconf
-        # nowebapps
         # noplugins
 
         [ignored_files]
         # A list of absolute paths of files or directories to skip.
-        # Example: /home/rzes/.config/hypr/personal.lua
+        # Example: /home/rzes/.config/hypr/wallpaper
 
         [ignored_services]
-        # A list of names of systemd services to skip.
+        # A list of names of system services to skip.
 
         [ignored_packages]
         # A list of names of packages to skip.
@@ -87,4 +85,4 @@ def generate_empty_config():
     with open(config_path, 'w') as f:
         f.write(CONFIG_CONTENT)
         
-    print(f"config.py: generated an empty config in {config_path}")
+    print(f"Generated an empty config in {config_path}")

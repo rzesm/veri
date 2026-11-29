@@ -16,7 +16,7 @@ class Profile:
     filesystem_path: str
 
 def generate_profile(config: Config, hardware: Hardware):
-    print("profile.py: generating installation profile")
+    print("Generating an installation profile...")
     
     packages = generate_packages(config, hardware)
     services = generate_services(config, hardware)

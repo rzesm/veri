@@ -15,4 +15,4 @@ if ! command -v python >/dev/null; then
     su -c "pacman -S python"
 fi
 
-python -m scripts.sync
+python -m scripts.sync "$@"
