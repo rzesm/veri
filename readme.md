@@ -17,7 +17,6 @@ Veri is a minimal but polished and visually pleasing setup on top of Arch Linux 
 - Desktop level zoom
 - Screenshot tool with text recognition and Google Lens
 - Desktop recording tool
-- GUI package management powered by Pamac
 - GUI desktop setting management powered by Hyprmod
 - Control over charging for laptop batteries
 - Clipboard history with images
