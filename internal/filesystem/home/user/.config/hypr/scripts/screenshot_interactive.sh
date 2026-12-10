@@ -96,7 +96,7 @@ case "$CHOICE" in
         UPLOAD_URL=$(echo "$RESPONSE" | jq -r '.data.link')
 
         if [ "$UPLOAD_URL" != "null" ] && [ -n "$UPLOAD_URL" ]; then
-            zen-browser --new-window "https://lens.google.com/uploadbyurl?url=$UPLOAD_URL"
+            zen-browser "https://lens.google.com/uploadbyurl?url=$UPLOAD_URL"
         else
             notify-send "Failed to upload image"
         fi
