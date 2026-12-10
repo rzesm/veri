@@ -13,8 +13,8 @@ class GPUType(Enum):
 
 @dataclass
 class Hardware:
-    battery: str = None
-    gpu: str = None
+    battery: str = ""
+    gpu: str = ""
     
 CACHE_DIR = os.path.expanduser("~/.cache/veri/hardware")
 
