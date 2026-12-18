@@ -25,7 +25,7 @@
     },
     "tooltip": false,
     "cursor": false,
-    "on-click": "pkill -x resources || resources"
+    "on-click": "pkill -x btop || kitty --class=btop btop"
 },
 
 "custom/recording": {
@@ -54,7 +54,7 @@
     "cursor": false,
     "on-click": "activate",
     "on-click-middle": "close",
-    "ignore-list": ["rzes.adwifi", "com.saivert.pwvucontrol", "com.ezratweaver.AdwBluetooth", "yad.power", "zenity", "clipse-gui", "unicode-picker", "polkit-gnome-authentication-agent-1", "yad.charge", "yad.calendar", "dummy-window", "org.gnome.Resources", "quick-terminal"]
+    "ignore-list": ["rzes.adwifi", "com.saivert.pwvucontrol", "com.ezratweaver.AdwBluetooth", "yad.power", "zenity", "clipse-gui", "unicode-picker", "polkit-gnome-authentication-agent-1", "yad.charge", "yad.calendar", "dummy-window", "btop", "quick-terminal"]
 },
 
 "hyprland/workspaces": {

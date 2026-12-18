@@ -1,4 +1,4 @@
 #!/usr/bin/bash
 
 hyprctl dispatch "hl.dsp.window.close({ window = \"class:quick-terminal\" })"
-pkill -x resources || resources
+pkill -x btop || kitty --class=btop btop

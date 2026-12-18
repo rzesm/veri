@@ -44,7 +44,7 @@ hl.bind("SUPER + I", hl.dsp.exec_cmd("kitty --app-id=neovim nvim"))
 hl.bind("SUPER + B", hl.dsp.exec_cmd("zen-browser"))
 hl.bind("SUPER + V", hl.dsp.exec_cmd("pkill clipse-gui || clipse-gui"))
 hl.bind("SUPER + Period", hl.dsp.exec_cmd("~/.config/hypr/scripts/unicode_picker.sh"))
-hl.bind("SUPER + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/open_resources.sh"))
+hl.bind("SUPER + T", hl.dsp.exec_cmd("~/.config/hypr/scripts/open_btop.sh"))
 
 -- Windows
 
@@ -92,6 +92,9 @@ hl.bind("SUPER + mouse:274", hl.dsp.layout("togglesplit"))
 hl.bind("SUPER + A", hl.dsp.exec_cmd("exec ~/.config/hypr/scripts/bin/switch_workspace left"), { repeating = true })
 hl.bind("SUPER + D", hl.dsp.exec_cmd("exec ~/.config/hypr/scripts/bin/switch_workspace right"), { repeating = true })
 hl.bind("SUPER + Z", hl.dsp.exec_cmd("exec ~/.config/hypr/scripts/relocate_window.sh"))
+
+hl.bind("SUPER + SHIFT + A", hl.dsp.workspace.move({ monitor = "-1" }))
+hl.bind("SUPER + SHIFT + D", hl.dsp.workspace.move({ monitor = "+1" }))
 
 -- Function keys
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("swayosd-client --output-volume raise"), { locked = true, repeating = true })

@@ -2,7 +2,7 @@
 
 CLASS="quick-terminal"
 
-pkill -x resources
+pkill -x btop
 
 if hyprctl clients | grep -q "class: $CLASS"; then
     hyprctl dispatch "hl.dsp.window.close({ window = \"class:$CLASS\" })"

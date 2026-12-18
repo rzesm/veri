@@ -183,9 +183,9 @@ hl.window_rule({
     move = "monitor_w-342 35",
 })
 
--- Resources
+-- btop
 hl.window_rule({
-    match = { class = "org.gnome.Resources" },
+    match = { class = "btop" },
     animation = "slide",
     float = true,
     pin = true,
