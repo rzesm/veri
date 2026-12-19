@@ -1,11 +1,11 @@
 import argparse
 import os
 
-from scripts.profile.profile import Profile, generate_profile
-from scripts.shell import sh
-from scripts.runtime import ensure_runtime
-from scripts.config import Config, parse_config, generate_empty_config
-from scripts.hardware.hardware import scan_hardware
+from installer.profile.profile import Profile, generate_profile
+from installer.shell import sh
+from installer.runtime import ensure_runtime
+from installer.config import Config, parse_config, generate_empty_config
+from installer.hardware.hardware import scan_hardware
 
 def ask_to_generate_config():
     print("Would you like to generate an empty config? [Y/n] ", end="")
@@ -71,10 +71,16 @@ def print_changes(config: Config, profile: Profile):
             print(f"{action}")
     
 def make_changes(config: Config, profile: Profile):
+    # set up chaotic aur 
+    if "nochaotic" not in config.flags:
+        if sh("installer/set_up_chaotic.sh").returncode:
+            print(f"Failed to set up Chaotic AUR. See the output above.")
+            exit(1)
+
     # update system
     if "nosyu" not in config.flags:
         if sh(f"yay --noconfirm").returncode != 0:
-            print(f"Failed to update the system. Try manually with 'yay'.")
+            print(f"Failed to update the system. See the output above.")
             exit(1)
 
     errors = False
@@ -110,7 +116,7 @@ def make_changes(config: Config, profile: Profile):
         
     # set up hyprland plugins
     if "noplugins" not in config.flags:
-        if sh("scripts/set_up_plugins.sh").returncode:
+        if sh("installer/set_up_plugins.sh").returncode:
             errors = True
         
     # clean up
@@ -119,8 +125,9 @@ def make_changes(config: Config, profile: Profile):
     print("Synchronisation finished.")
     if errors:
         print(
-            "Some errors were encountered. Check the output above."
-            "Try running the script again. Manual intervention may be needed."
+            "Some errors were encountered. See the output above."
+            "You can try running the installer again."
+            "Manual intervention may be needed."
         )
 
 def main():

@@ -1,9 +1,9 @@
 import os
 from typing import TextIO
 
-from scripts.config import Config
-from scripts.hardware.hardware import Hardware
-from scripts.shell import sh
+from installer.config import Config
+from installer.hardware.hardware import Hardware
+from installer.shell import sh
 
 def parse_values(file: TextIO) -> list[str]:
     values = []
@@ -26,7 +26,7 @@ def remove_redundant(services: list[str]):
     return output
 
 def generate_services(config: Config, hardware: Hardware):
-    base_services = parse_values(open("internal/services"))
+    base_services = parse_values(open("distribution/services"))
     ignored_services = config.ignored_services
     hardware_services = []
 

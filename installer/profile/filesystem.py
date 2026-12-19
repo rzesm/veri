@@ -3,8 +3,8 @@ import os
 from pathlib import Path
 from textwrap import dedent
 
-from scripts.config import Config
-from scripts.shell import sh
+from installer.config import Config
+from installer.shell import sh
 
 USERNAME = sh("whoami", capture=True).stdout.strip()
 FILESYSTEM_PATH = "/tmp/veri-filesystem"
@@ -52,7 +52,7 @@ def generate_filesystem(config: Config):
     sh(f"sudo rm -rf {FILESYSTEM_PATH}")
 
     # copy template
-    sh(f"rsync -aHAX internal/filesystem/ {FILESYSTEM_PATH}/")
+    sh(f"rsync -aHAX distribution/filesystem/ {FILESYSTEM_PATH}/")
     
     # override placeholder username
     if USERNAME != "user":

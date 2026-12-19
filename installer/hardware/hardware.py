@@ -1,9 +1,9 @@
 import os
 from dataclasses import dataclass
 from enum import Enum
-from scripts.shell import sh
+from installer.shell import sh
 
-from scripts.hardware.gpu import find_gpu
+from installer.hardware.gpu import find_gpu
 
 class GPUType(Enum):
     amd = "amd"
@@ -48,7 +48,7 @@ def scan_hardware():
     if battery_cached:
         hardware.battery = read_cache("battery")
     else:
-        hardware.battery = sh("internal/scripts/hardware/find_battery.sh", capture=True).stdout.strip()
+        hardware.battery = sh("installer/hardware/find_battery.sh", capture=True).stdout.strip()
         write_cache("battery", hardware.battery)
 
         if hardware.battery: print(f"Found an internal battery: {hardware.battery}.")

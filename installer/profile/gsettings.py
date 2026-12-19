@@ -1,7 +1,7 @@
 from typing import TextIO
 
-from scripts.config import Config
-from scripts.shell import sh
+from installer.config import Config
+from installer.shell import sh
 
 def parse_values(file: TextIO) -> list[str]:
     values = []
@@ -27,7 +27,7 @@ def remove_redundant(gsettings: list[tuple]):
     return output
 
 def generate_gsettings(config: Config):
-    base = parse_values(open("internal/gsettings"))
+    base = parse_values(open("distribution/gsettings"))
     base = [tuple(string.split(' ', 2)) for string in base]
         
     ignored_set = set(config.ignored_gsettings)

@@ -3,7 +3,7 @@ import os
 import configparser
 from textwrap import dedent
 
-from scripts.shell import sh
+from installer.shell import sh
 
 @dataclass
 class Config:
@@ -59,8 +59,8 @@ def generate_empty_config():
         # Use these only if you know what you are doing.
         # Uncomment a flag to enable it.
         # nozsh
-        # nosyu
         # noplugins
+        # nochaotic
 
         [ignored_files]
         # A list of absolute paths of files or directories to skip.

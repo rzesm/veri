@@ -36,7 +36,6 @@ gst-plugins-ugly 1.28.10-2
 hyprland 0.57.2-5
 hyprlock 0.9.8-1
 hyprmod 0.6.0-1
-hyprpm 0.57.2-5
 iwd 3.12-2
 jq 1.8.2-1
 kitty 0.51.1-1
@@ -58,7 +57,7 @@ noto-fonts-cjk 20240730-1
 noto-fonts-emoji 1:20260924-1
 orchis-theme 2026_07_07-1
 otf-font-awesome 7.3.1-1
-photocraft-bin 0.19.0-1
+photocraft 0.19.0-1
 pipewire 1:1.6.12-1
 pipewire-alsa 1:1.6.12-1
 pipewire-pulse 1:1.6.12-1

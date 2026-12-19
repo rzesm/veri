@@ -1,5 +1,7 @@
 -- PLUGINS
 
+hl.plugin.load(os.getenv("HOME") .. "/.local/share/veri/hyprland-plugins/hyprexpo/hyprexpo.so")
+
 -- Hyprexpo
 if hl.plugin.hyprexpo then
     hl.bind("SUPER + Tab", function()

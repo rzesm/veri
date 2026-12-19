@@ -1,9 +1,9 @@
 import os
 from typing import TextIO
 
-from scripts.config import Config
-from scripts.hardware.hardware import Hardware
-from scripts.shell import sh
+from installer.config import Config
+from installer.hardware.hardware import Hardware
+from installer.shell import sh
 
 def parse_packages_versions(file: TextIO) -> list:
     values = []
@@ -29,7 +29,7 @@ def remove_redundant(packages: list[str]):
     return output
 
 def generate_packages(config: Config, hardware: Hardware):
-    base_packages_versions = parse_packages_versions(open("internal/packages"))
+    base_packages_versions = parse_packages_versions(open("distribution/packages"))
     base_packages = [item[0] for item in base_packages_versions]
 
     ignored_packages = config.ignored_packages

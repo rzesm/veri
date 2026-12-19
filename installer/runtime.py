@@ -1,4 +1,4 @@
-from scripts.shell import sh
+from installer.shell import sh
 
 def ensure_sudo():
     # check access

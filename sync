@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
 if [[ "$EUID" -eq 0 ]]; then
-    echo "sync: error: installer must not be run as root"
+    echo "sync: error: the installer must not be run as root"
     exit 1
 fi
 
@@ -15,4 +15,4 @@ if ! command -v python >/dev/null; then
     su -c "pacman -S python"
 fi
 
-python -m scripts.sync "$@"
+python -m installer.sync "$@"

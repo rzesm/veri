@@ -1,12 +1,12 @@
 from dataclasses import dataclass
 
-from scripts.config import Config
-from scripts.hardware.hardware import Hardware
-from scripts.shell import sh
-from scripts.profile.packages import generate_packages
-from scripts.profile.services import generate_services
-from scripts.profile.gsettings import generate_gsettings
-from scripts.profile.filesystem import generate_filesystem
+from installer.config import Config
+from installer.hardware.hardware import Hardware
+from installer.shell import sh
+from installer.profile.packages import generate_packages
+from installer.profile.services import generate_services
+from installer.profile.gsettings import generate_gsettings
+from installer.profile.filesystem import generate_filesystem
 
 @dataclass
 class Profile:
